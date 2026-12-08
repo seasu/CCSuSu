@@ -14,6 +14,48 @@ const postsWithTime = await Promise.all(
     return { post, readingTime: getReadingTime(post.body) };
   })
 );
+
+const projects = [
+  {
+    category: '個人作品・實境遊戲',
+    name: '洋流：起源',
+    hook: '走一條路，喚醒一座城。',
+    description: '把台北的老街、古蹟和山林步道做成冒險地圖。玩家實際走到景點，故事才在那裡展開。',
+    link: 'https://seasu.github.io/ocean-flow/',
+    action: '體驗手機網頁原型',
+    repo: 'https://github.com/seasu/ocean-flow',
+    featured: true,
+  },
+  {
+    category: '個人作品・公民科技',
+    name: 'Democratic Risk Engine',
+    hook: '把看不懂的制度風險，做成可以探索的情境。',
+    description: '用觀測台呈現公開證據，透過沿用《洋流》底座的 Civic Journey 遊戲，讓人練習找線索、看出制度如何互相影響。',
+    link: 'https://seasu.github.io/democratic-risk-engine/',
+    action: '探索觀測台與遊戲',
+    repo: 'https://github.com/seasu/democratic-risk-engine',
+    featured: true,
+  },
+  {
+    category: '個人作品・數位衣櫥',
+    name: 'LUMI',
+    hook: '衣服都拍過了，還要再建一次檔嗎？',
+    description: '從「相簿即資料庫」出發，探索如何減少維護數位衣櫥的負擔，把照片變成做穿搭與消費決定的參考。',
+    link: 'https://github.com/seasu/LUMI',
+    action: '查看專案與設計',
+    featured: false,
+  },
+  {
+    category: '合作案例・遊戲化數學教材',
+    name: '可可數學探險學院',
+    hook: '把課後練習做成孩子能自己闖的關卡。',
+    description: '姚老師主導教學與教材設計，我協助她用 AI 把教法做成互動網頁。孩子可以進校園 RPG 探索，也可以直接按年級找關卡。',
+    link: 'https://yaomi-teacher.github.io/math-classes/',
+    action: '體驗公開教材',
+    repo: 'https://github.com/yaomi-teacher/math-classes',
+    featured: false,
+  },
+];
 ---
 
 <BaseLayout title="首頁">
@@ -23,16 +65,45 @@ const postsWithTime = await Promise.all(
       ✦ AI-Assisted Development
     </div>
     <h1 class="text-4xl sm:text-5xl font-bold text-text leading-tight mb-6">
-      用 AI 加速軟體開發<br class="hidden sm:block" />的實戰紀錄
+      把生活裡的問題，<br class="hidden sm:block" />做成可以試用的產品
     </h1>
     <p class="text-lg text-text-muted max-w-2xl mx-auto mb-10">
-      這裡記錄著我透過 Claude、GPT 等 AI 工具輔助開發的全過程——
-      從架構設計、程式碼生成到 UI/UX 調整，所有踩坑與收穫都在這裡。
+      我用 AI 做產品，也陪有想法的人把點子做出來。這裡有可以體驗的作品，以及我怎麼選方向、做取捨、驗證成果的實戰紀錄。
     </p>
     <div class="flex flex-wrap justify-center gap-4">
-      <a href={siteUrl('/blog')} class="btn-primary">閱讀文章</a>
+      <a href="#projects" class="btn-primary">看作品</a>
+      <a href={siteUrl('/blog')} class="btn-outline">閱讀文章</a>
       <a href={siteUrl('/about')} class="btn-outline">關於我</a>
     </div>
+  </section>
+
+  <section id="projects" aria-labelledby="projects-heading" class="max-w-5xl mx-auto px-4 sm:px-6 pb-16 scroll-mt-24">
+    <h2 id="projects-heading" class="text-2xl font-bold text-text mb-6">作品與合作案例</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      {projects.map((project) => (
+        <article class:list={['card min-w-0 p-6 flex flex-col gap-3', project.featured && 'border-t-2 border-t-primary']}>
+          <p class="text-xs font-semibold text-primary">{project.category}</p>
+          <h3 class="text-xl font-bold text-text">{project.name}</h3>
+          <p class="text-sm font-semibold text-text">{project.hook}</p>
+          <p class="text-sm leading-relaxed text-text-muted">{project.description}</p>
+          <div class="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 pt-2 text-sm">
+            <a class="font-semibold text-primary hover:underline" href={project.link} aria-label={`${project.action}：${project.name}`}>{project.action} →</a>
+            {project.repo && <a class="text-text-muted hover:text-primary hover:underline" href={project.repo} aria-label={`GitHub：${project.name}`}>GitHub</a>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="method-heading" class="max-w-5xl mx-auto px-4 sm:px-6 pb-16">
+    <h2 id="method-heading" class="text-2xl font-bold text-text mb-6">我怎麼做</h2>
+    <article class="card p-6">
+      <h3 class="text-xl font-bold text-text mb-2">LazyOS</h3>
+      <p class="text-sm text-text-muted leading-relaxed mb-4">
+        我把和 AI 一起做產品的方法寫成公開規約：先說清楚意圖和驗收，再讓工具分工。也讓三套 AI 嘗試推翻這套做法，因為三方同意，不代表真的省了時間。
+      </p>
+      <a class="text-sm font-semibold text-primary hover:underline" href="https://github.com/seasu/lazyos">看 LazyOS 的做法 →</a>
+    </article>
   </section>
 
   <!-- Latest posts -->
