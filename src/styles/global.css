@@ -55,3 +55,51 @@
            prose-pre:rounded-md prose-pre:shadow-card;
   }
 }
+
+:root {
+  --ink: #242620;
+  --paper: #fbf6eb;
+  --rust: #9e3425;
+  --display: "Songti TC", "Noto Serif CJK TC", "PMingLiU", Georgia, serif;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+::selection { color: #231914; background: #f3c27a; }
+:focus-visible { outline: 2px solid #a84b30; outline-offset: 4px; }
+.studio-skip { position: fixed; z-index: 100; left: 1rem; top: 1rem; padding: .75rem 1rem; background: var(--paper); color: var(--ink); transform: translateY(-150%); }
+.studio-skip:focus { transform: translateY(0); }
+.studio-header { position: relative; z-index: 5; background: #102723; color: #f8efd9; border-bottom: 1px solid #d8ae7742; }
+.studio-nav, .studio-footer-inner { width: min(100% - 3.5rem, 77rem); margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
+.studio-nav { min-height: 70px; }
+.studio-brand { display: inline-flex; align-items: center; gap: .7rem; white-space: nowrap; font: 700 1.06rem var(--mono); }
+.studio-brand-sub { color: #d3b184; font: 500 .67rem var(--mono); letter-spacing: .1em; }
+.studio-stamp { display: inline-grid; place-items: center; inline-size: 32px; block-size: 32px; border: 3px double #ffdfad; background: #983d29; color: #fff0d5; border-radius: 5px; font: 800 1.05rem var(--display); }
+.studio-links, .studio-footer-links { display: flex; align-items: center; gap: clamp(.6rem, 2.5vw, 2.1rem); }
+.studio-links a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: .2rem; font-size: .94rem; font-weight: 600; }
+.studio-links a[aria-current], .studio-links a:hover, .studio-github:hover, .studio-footer a:hover { color: #ffd192; text-decoration: underline; text-underline-offset: .3em; }
+.studio-github { font: .82rem var(--mono); color: #e6cba3; padding: .6rem .85rem; border: 1px solid #e6cba366; border-radius: 3px; }
+.studio-header :focus-visible, .studio-footer :focus-visible, .market-hero :focus-visible { outline-color: #ffd192; --tw-ring-shadow: 0 0 #0000; --tw-ring-offset-shadow: 0 0 #0000; }
+.studio-footer { color: #ede1ca; background: #102723; border-top: 1px solid #d8ae744e; padding-block: 1.8rem; font-size: .86rem; }
+.studio-footer p { color: #d9c6a8; }
+.journal-eyebrow { color: var(--rust); font: 700 .77rem var(--mono); letter-spacing: .14em; margin-bottom: .8rem; }
+.journal-header { border-top: 4px double #bd9c79; padding-top: 1.75rem; }
+main > :is(article, section) h1 { font-family: var(--display); }
+.prose-blog { --tw-prose-pre-bg: #172d2a; font-size: 1.04rem; line-height: 1.9; overflow-wrap: anywhere; }
+.prose-blog img { max-width: 100%; height: auto; }
+.prose-blog table { display: block; max-width: 100%; overflow-x: auto; }
+.prose-blog :is(h2, h3) { scroll-margin-top: 1rem; }
+.card { border-radius: .25rem; }
+@media (max-width: 570px) {
+  .studio-nav, .studio-footer-inner { width: calc(100% - 2rem); gap: .4rem; }
+  .studio-nav { min-height: 60px; }
+  .studio-brand { gap: .4rem; font-size: .93rem; }
+  .studio-stamp { inline-size: 29px; block-size: 29px; }
+  .studio-links { gap: clamp(.38rem, 2.3vw, 1rem); }
+  .studio-links a { padding-inline: .22rem; font-size: .88rem; }
+  .studio-brand-sub, .studio-github { display: none; }
+  .studio-footer-inner { align-items: flex-start; flex-direction: column; gap: .8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
+  .card:hover { transform: none; }
+}

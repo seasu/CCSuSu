@@ -10,17 +10,17 @@ export default {
       // ─────────────────────────────────────────────
       colors: {
         primary: {
-          DEFAULT: '#4F46E5',   // Slate Blue — calm & technical
-          50:  '#EEEEFE',
-          100: '#DDDCFD',
-          200: '#BDBAFB',
-          300: '#9D97F8',
-          400: '#7C75F4',
-          500: '#4F46E5',       // base
-          600: '#3730C1',
-          700: '#2A249A',
-          800: '#1E1972',
-          900: '#120F4B',
+          DEFAULT: '#9E3425',   // Slate Blue — calm & technical
+          50:  '#FAEEE6',
+          100: '#F2DED0',
+          200: '#DCB09F',
+          300: '#CC937C',
+          400: '#AE5F49',
+          500: '#9E3425',       // base
+          600: '#79271D',
+          700: '#69201C',
+          800: '#50201A',
+          900: '#351510',
         },
         teal: {
           DEFAULT: '#0D9488',   // Teal — alternate primary
@@ -48,13 +48,13 @@ export default {
           800: '#92400E',
           900: '#78350F',
         },
-        background: '#F8FAFC', // Off-white — reduced eye strain
-        surface: '#FFFFFF',    // Card / panel background
-        border: '#E2E8F0',     // Subtle dividers
+        background: '#FBF6EB', // Off-white — reduced eye strain
+        surface: '#FFFDF7',    // Card / panel background
+        border: '#DDCDB5',     // Subtle dividers
         text: {
-          DEFAULT: '#1E293B',  // Dark Charcoal — high contrast
-          muted:   '#64748B',  // Secondary / meta text
-          inverted: '#F8FAFC', // Text on dark backgrounds
+          DEFAULT: '#292720',  // Dark Charcoal — high contrast
+          muted:   '#605347',  // Secondary / meta text
+          inverted: '#FBF6EB', // Text on dark backgrounds
         },
       },
 
@@ -63,7 +63,9 @@ export default {
       // ─────────────────────────────────────────────
       fontFamily: {
         sans: [
-          'Inter',
+          'system-ui',
+          '"PingFang TC"',
+          '"Noto Sans CJK TC"',
           'ui-sans-serif',
           'system-ui',
           '-apple-system',
@@ -105,7 +107,7 @@ export default {
       boxShadow: {
         'card':       '0 1px 3px 0 rgb(0 0 0 / 0.07), 0 1px 2px -1px rgb(0 0 0 / 0.07)',
         'card-hover': '0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.08)',
-        'nav':        '0 1px 0 0 #E2E8F0',
+        'nav':        '0 1px 0 0 #DDCDB5',
       },
 
       // ─────────────────────────────────────────────

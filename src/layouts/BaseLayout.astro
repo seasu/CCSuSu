@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import { siteUrl } from '../lib/readingTime';
 
 interface Props {
   title: string;
@@ -13,11 +14,11 @@ interface Props {
 const {
   title,
   description = 'AI 軟體開發日誌 — 記錄透過 AI 輔助開發軟體的歷程與心得',
-  ogImage = '/og-default.png',
+  ogImage = new URL(siteUrl('/night-market.webp'), Astro.site ?? Astro.url).href,
   canonicalURL = Astro.url.href,
 } = Astro.props;
 
-const siteName = 'CCSuSu Dev Blog';
+const siteName = 'CCSuSu';
 ---
 
 <!doctype html>
@@ -41,22 +42,15 @@ const siteName = 'CCSuSu Dev Blog';
     <meta name="twitter:image" content={ogImage} />
 
     <link rel="canonical" href={canonicalURL} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
-
-    <!-- Inter font from system / Google Fonts fallback -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="icon" type="image/svg+xml" href={siteUrl('/favicon.svg')} />
+    <link rel="sitemap" href={siteUrl('/sitemap-index.xml')} />
 
     <title>{title} | {siteName}</title>
   </head>
   <body class="min-h-screen flex flex-col bg-background font-sans antialiased">
+    <a class="studio-skip" href="#main-content">跳到主要內容</a>
     <Navbar />
-    <main class="flex-1">
+    <main id="main-content" class="flex-1">
       <slot />
     </main>
     <Footer />

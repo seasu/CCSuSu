@@ -1,0 +1,36 @@
+---
+const { id } = Astro.props;
+---
+<svg viewBox="0 0 260 108" fill="none" stroke="currentColor" stroke-width="1.15" vector-effect="non-scaling-stroke" focusable="false">
+  <path opacity=".32" d="M6 6h15M6 6v15M254 6h-15m15 0v15M6 102h15m-15 0V87m248 15h-15m15 0V87M130 9v90M21 54h218" stroke-dasharray="3 4"/>
+  {id === 'ocean' && <g transform="translate(43 4)">
+    <circle cx="87" cy="50" r="44" opacity=".7"/><circle cx="87" cy="50" r="32" stroke-dasharray="1 4"/>
+    <path d="m13 75 38-37 18 16 23-32 18 21 13-11 37 43ZM39 71l20-15 12 9 21-23 14 16 11-6 24 19" stroke-linejoin="round"/>
+    <path d="M0 78c46 16 64-9 93-4 34 5 61 11 81 0M16 86c33 9 63-4 79-3 35 4 45 10 64 3M51 93c16-3 32-6 44-5l28 6"/>
+    <path d="m147 22 9-9 9 9-9 9Z"/><circle cx="156" cy="22" r="2" fill="currentColor"/>
+  </g>}
+  {id === 'dre' && <g transform="translate(40 5)">
+    <ellipse cx="90" cy="49" rx="78" ry="27" transform="rotate(-19 90 49)" opacity=".56"/><ellipse cx="90" cy="49" rx="78" ry="28" transform="rotate(19 90 49)" opacity=".56"/>
+    <circle cx="90" cy="49" r="43" stroke-dasharray="2 4" /><circle cx="90" cy="49" r="31"/>
+    <path d="m90 23 23 13v26L90 75 67 62V36Zm0 0v52M67 36l46 26m0-26L67 62"/>
+    <circle cx="90" cy="49" r="8" fill="currentColor" fill-opacity=".27"/>
+    <g fill="currentColor"><circle cx="30" cy="77" r="4"/><circle cx="149" cy="22" r="4"/><circle cx="142" cy="75" r="3"/><circle cx="38" cy="26" r="3"/></g>
+  </g>}
+  {id === 'cocoa' && <g transform="translate(58 6)">
+    <path d="M72 87c18-12 36-15 57-10V29c-19-5-37-1-57 12-20-13-38-17-57-12v48c21-5 39-2 57 10zM72 41v46M8 36v47c23-4 44-1 64 9 20-10 41-13 64-9V36"/>
+    <path d="M24 44c12-1 24 2 37 8M24 55c12-1 24 2 37 8m20-11c13-6 25-9 37-8m-37 19c13-6 25-9 37-8M64 17h16m-8-8v16m-34-5 6-6m62 6-6-6" />
+    <path d="m72 3 3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="currentColor" fill-opacity=".2"/>
+  </g>}
+  {id === 'lumi' && <g transform="translate(44 8)">
+    <path d="m51 11 53 9-10 57-53-9z" opacity=".6"/><path d="m99 18 53-8 9 58-53 8z" opacity=".6"/>
+    <path d="M57 11h60v78H57z" fill="var(--plate)"/><path d="M64 19h46v51H64z"/>
+    <path d="M84 33a4 4 0 1 1 6 3l-3 3v5l17 10v4H70v-4l17-10M72 77h30"/>
+    <path d="m135 47 3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+  </g>}
+  {id === 'lazy' && <g transform="translate(52 8)">
+    <path d="M40 8h53l19 19v54H40zM93 8v19h19M52 39h47m-47 9h27m-27 9h40m-40 9h25"/>
+    <path d="M30 18v72h72M20 28v69h72" opacity=".7"/>
+    <path d="M116 35h21v20h15m-37 10h11v20h25M17 38H3v20H-8m-1 0h1"/>
+    <g fill="currentColor"><circle cx="152" cy="55" r="3"/><circle cx="151" cy="85" r="3"/><circle cx="-8" cy="58" r="3"/></g>
+  </g>}
+</svg>

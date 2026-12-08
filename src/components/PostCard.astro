@@ -25,13 +25,13 @@ const formattedDate = pubDate.toLocaleDateString('zh-TW', {
 
   <!-- Title -->
   <h2 class="text-xl font-semibold text-text group-hover:text-primary transition-colors duration-150 leading-snug">
-    <a href={siteUrl(`/blog/${post.slug}`)} class="block after:absolute after:inset-0">
+    <a href={siteUrl(`/blog/${post.slug}`)} class="block hover:underline underline-offset-4">
       {title}
     </a>
   </h2>
 
   <!-- Description -->
-  <p class="text-text-muted text-sm leading-relaxed line-clamp-2">
+  <p class="text-text-muted text-sm leading-relaxed">
     {description}
   </p>
 

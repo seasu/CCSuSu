@@ -1,66 +1,18 @@
 ---
 import { siteUrl } from '../lib/readingTime';
-
-const navLinks = [
-  { href: siteUrl('/'),      label: '首頁' },
-  { href: siteUrl('/blog'),  label: '文章' },
+const links = [
+  { href: siteUrl('/#projects'), label: '作品' },
+  { href: siteUrl('/blog'), label: '文章' },
   { href: siteUrl('/about'), label: '關於' },
 ];
-
-const currentPath = Astro.url.pathname;
+const path = Astro.url.pathname;
 ---
-
-<header class="sticky top-0 z-50 bg-surface/90 backdrop-blur-sm shadow-nav">
-  <nav class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-    <!-- Logo / Brand -->
-    <a
-      href={siteUrl('/')}
-      class="flex items-center gap-2 font-bold text-lg text-text hover:text-primary transition-colors duration-150"
-    >
-      <span class="text-primary">✦</span>
-      CCSuSu
-    </a>
-
-    <!-- Desktop links -->
-    <ul class="hidden sm:flex items-center gap-1">
-      {navLinks.map(({ href, label }) => {
-        const isActive = href === siteUrl('/')
-          ? currentPath === href
-          : currentPath.startsWith(href);
-        return (
-          <li>
-            <a
-              href={href}
-              class:list={[
-                'px-4 py-2 rounded-md text-sm font-medium transition-colors duration-150',
-                isActive
-                  ? 'text-primary bg-primary-50'
-                  : 'text-text-muted hover:text-text hover:bg-border/40',
-              ]}
-            >
-              {label}
-            </a>
-          </li>
-        );
-      })}
+<header class="studio-header">
+  <nav class="studio-nav" aria-label="主要導覽">
+    <a href={siteUrl('/')} class="studio-brand" aria-label="CCSuSu 首頁"><span class="studio-stamp" aria-hidden="true">蘇</span><span>CCSuSu<span class="studio-brand-sub"> / STUDIO</span></span></a>
+    <ul class="studio-links">
+      {links.map(({ href, label }) => <li><a href={href} aria-current={!href.includes('#') && (path === href || path.startsWith(href + '/')) ? 'page' : undefined}>{label}</a></li>)}
     </ul>
-
-    <!-- CTA button -->
-    <a
-      href="https://github.com/seasu/ccsusu"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="btn-outline text-xs hidden sm:inline-flex"
-    >
-      GitHub
-    </a>
-
-    <!-- Mobile menu button (static, no JS for now) -->
-    <button
-      class="sm:hidden p-2 rounded-md text-text-muted hover:text-text hover:bg-border/40 transition-colors"
-      aria-label="開啟選單"
-    >
-      ☰
-    </button>
+    <a class="studio-github" href="https://github.com/seasu">GitHub <span aria-hidden="true">↗</span></a>
   </nav>
 </header>

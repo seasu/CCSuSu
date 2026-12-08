@@ -2,127 +2,105 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
+import ProjectMark from '../components/ProjectMark.astro';
+import '../styles/market.css';
 import { getReadingTime, siteUrl } from '../lib/readingTime';
 
-const allPosts = (await getCollection('blog', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .slice(0, 6);
-
-const postsWithTime = await Promise.all(
-  allPosts.map(async (post) => {
-    const { Content } = await post.render();
-    return { post, readingTime: getReadingTime(post.body) };
-  })
-);
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 6);
 
 const projects = [
-  {
-    category: '個人作品・實境遊戲',
-    name: '洋流：起源',
+  { id: 'ocean', en: 'OCEAN FLOW', category: '實境遊戲', name: '洋流：起源',
     hook: '走一條路，喚醒一座城。',
-    description: '把台北的老街、古蹟和山林步道做成冒險地圖。玩家實際走到景點，故事才在那裡展開。',
-    link: 'https://seasu.github.io/ocean-flow/',
-    action: '體驗手機網頁原型',
-    repo: 'https://github.com/seasu/ocean-flow',
-    featured: true,
-  },
-  {
-    category: '個人作品・公民科技',
-    name: 'Democratic Risk Engine',
-    hook: '把看不懂的制度風險，做成可以探索的情境。',
-    description: '用觀測台呈現公開證據，透過沿用《洋流》底座的 Civic Journey 遊戲，讓人練習找線索、看出制度如何互相影響。',
-    link: 'https://seasu.github.io/democratic-risk-engine/',
-    action: '探索觀測台與遊戲',
-    repo: 'https://github.com/seasu/democratic-risk-engine',
-    featured: true,
-  },
-  {
-    category: '個人作品・數位衣櫥',
-    name: 'LUMI',
+    note: '把台北的老街、古蹟和步道做成冒險地圖：把實際走過的路，變成遊戲裡的進度。',
+    link: 'https://seasu.github.io/ocean-flow/', action: '體驗網頁原型', repo: 'https://github.com/seasu/ocean-flow' },
+  { id: 'dre', en: 'CIVIC TECH', category: '公民科技', name: 'Democratic Risk Engine',
+    hook: '讓人看得懂制度怎麼運作。',
+    note: '觀測台提供可追溯的公開證據；Civic Journey 沿用《洋流》的遊戲底座，讓玩家自己找線索、理解制度如何互相影響。',
+    link: 'https://seasu.github.io/democratic-risk-engine/', action: '探索觀測台與遊戲', repo: 'https://github.com/seasu/democratic-risk-engine' },
+  { id: 'cocoa', en: 'COCOA MATH', category: '合作案例・數學教育', name: '可可數學探險學院',
+    hook: '把課後練習變成孩子能自己闖的關卡。',
+    note: '姚老師主導教學與教材設計，我協助她用 AI 做成互動網頁。孩子可以進校園 RPG 探索，也可以直接按年級找關卡。',
+    link: 'https://yaomi-teacher.github.io/math-classes/', action: '體驗公開教材', repo: 'https://github.com/yaomi-teacher/math-classes' },
+  { id: 'lumi', en: 'DIGITAL WARDROBE', category: '數位衣櫥', name: 'LUMI',
     hook: '衣服都拍過了，還要再建一次檔嗎？',
-    description: '從「相簿即資料庫」出發，探索如何減少維護數位衣櫥的負擔，把照片變成做穿搭與消費決定的參考。',
-    link: 'https://github.com/seasu/LUMI',
-    action: '查看專案與設計',
-    featured: false,
-  },
-  {
-    category: '合作案例・遊戲化數學教材',
-    name: '可可數學探險學院',
-    hook: '把課後練習做成孩子能自己闖的關卡。',
-    description: '姚老師主導教學與教材設計，我協助她用 AI 把教法做成互動網頁。孩子可以進校園 RPG 探索，也可以直接按年級找關卡。',
-    link: 'https://yaomi-teacher.github.io/math-classes/',
-    action: '體驗公開教材',
-    repo: 'https://github.com/yaomi-teacher/math-classes',
-    featured: false,
-  },
+    note: '從「相簿即資料庫」出發，探索如何減少維護數位衣櫥的負擔，讓照片能幫人選穿搭、做消費決定。',
+    link: 'https://github.com/seasu/LUMI', action: '查看專案與設計' },
+  { id: 'lazy', en: 'OPEN WORKFLOW', category: 'AI 協作方法', name: 'LazyOS',
+    hook: '想清楚再動手，把重工留在昨天。',
+    note: '我把和 AI 做產品的方法寫成公開規約：先說清楚意圖與驗收，再讓工具分工。也讓三套 AI 嘗試推翻這套做法，因為三方同意，不代表真的省了時間。',
+    link: 'https://github.com/seasu/lazyos', action: '看 LazyOS 的做法' },
 ];
 ---
-
-<BaseLayout title="首頁">
-  <!-- Hero -->
-  <section class="max-w-5xl mx-auto px-4 sm:px-6 pt-20 pb-16 text-center">
-    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary-50 text-primary text-sm font-medium mb-8">
-      ✦ AI-Assisted Development
+<BaseLayout title="作品市集" description="我是 Seasu。這裡是我的作品市集：實境遊戲、公民科技、互動教材，以及用 AI 做產品的實戰紀錄。">
+  <section class="market-hero" aria-labelledby="market-title">
+    <div class="market-scenery" aria-hidden="true">
+      <img src={siteUrl('/night-market.webp')} alt="" width="1450" height="967" fetchpriority="high" />
+      <span class="lantern-halo"></span>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="market-grid" aria-hidden="true"><path d="M0 15H100M0 50H100M0 85H100M15 0V100M85 0V100" fill="none" stroke="currentColor" stroke-width=".1" /></svg>
     </div>
-    <h1 class="text-4xl sm:text-5xl font-bold text-text leading-tight mb-6">
-      把生活裡的問題，<br class="hidden sm:block" />做成可以試用的產品
-    </h1>
-    <p class="text-lg text-text-muted max-w-2xl mx-auto mb-10">
-      我用 AI 做產品，也陪有想法的人把點子做出來。這裡有可以體驗的作品，以及我怎麼選方向、做取捨、驗證成果的實戰紀錄。
-    </p>
-    <div class="flex flex-wrap justify-center gap-4">
-      <a href="#projects" class="btn-primary">看作品</a>
-      <a href={siteUrl('/blog')} class="btn-outline">閱讀文章</a>
-      <a href={siteUrl('/about')} class="btn-outline">關於我</a>
-    </div>
-  </section>
-
-  <section id="projects" aria-labelledby="projects-heading" class="max-w-5xl mx-auto px-4 sm:px-6 pb-16 scroll-mt-24">
-    <h2 id="projects-heading" class="text-2xl font-bold text-text mb-6">作品與合作案例</h2>
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-      {projects.map((project) => (
-        <article class:list={['card min-w-0 p-6 flex flex-col gap-3', project.featured && 'border-t-2 border-t-primary']}>
-          <p class="text-xs font-semibold text-primary">{project.category}</p>
-          <h3 class="text-xl font-bold text-text">{project.name}</h3>
-          <p class="text-sm font-semibold text-text">{project.hook}</p>
-          <p class="text-sm leading-relaxed text-text-muted">{project.description}</p>
-          <div class="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 pt-2 text-sm">
-            <a class="font-semibold text-primary hover:underline" href={project.link} aria-label={`${project.action}：${project.name}`}>{project.action} →</a>
-            {project.repo && <a class="text-text-muted hover:text-primary hover:underline" href={project.repo} aria-label={`GitHub：${project.name}`}>GitHub</a>}
-          </div>
-        </article>
-      ))}
+    <div class="market-shell hero-inner">
+      <div class="hero-copy">
+        <p class="market-kicker"><span class="hero-dot"></span> SEASU WANG <span class="kicker-divider">/</span> PERSONAL LAB</p>
+        <h1 id="market-title">作品<span>市集</span><span class="hero-seal" aria-hidden="true">實驗<br />開張</span></h1>
+        <p class="market-lead">把生活裡的問題，<br />做成可以試用的產品。</p>
+        <p class="market-intro">我是 Seasu。我用 AI 做產品，也陪有想法的人把點子做成網頁。這裡有你能親手試的作品，也有我做完之後的筆記。</p>
+        <div class="hero-actions">
+          <a href="#projects" class="market-primary">逛作品 <span aria-hidden="true">↓</span></a>
+          <a href={siteUrl('/blog')} class="market-secondary">讀文章 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <details class="market-cat">
+        <summary aria-label="尋找市集裡的貓">
+          <svg viewBox="0 0 76 48" width="58" height="37" aria-hidden="true" focusable="false">
+            <path d="M44 37c15 2 22-1 24-9 2-6 0-10-3-10-3 0-4 4-2 6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+            <path d="M12 16 11 4l10 7 9-1 7-7 3 14c3 5 2 9-3 13 12-2 19 2 20 7 1 4-2 6-7 6H15C4 43 2 36 7 31l5-5c-2-4-2-7 0-10Z" fill="#162721" stroke="currentColor" stroke-width="1.1"/>
+            <path d="M17 21h4m8 0h4" fill="none" stroke="#ffcb72" stroke-width="1.9" stroke-linecap="round"/>
+          </svg>
+        </summary>
+        <p>是阿碑。《洋流》的街貓也來逛市集了。</p>
+      </details>
+      <div class="hero-caption" aria-hidden="true"><span>01 / 01</span><span>THE NIGHT MARKET</span></div>
     </div>
   </section>
 
-  <section aria-labelledby="method-heading" class="max-w-5xl mx-auto px-4 sm:px-6 pb-16">
-    <h2 id="method-heading" class="text-2xl font-bold text-text mb-6">我怎麼做</h2>
-    <article class="card p-6">
-      <h3 class="text-xl font-bold text-text mb-2">LazyOS</h3>
-      <p class="text-sm text-text-muted leading-relaxed mb-4">
-        我把和 AI 一起做產品的方法寫成公開規約：先說清楚意圖和驗收，再讓工具分工。也讓三套 AI 嘗試推翻這套做法，因為三方同意，不代表真的省了時間。
-      </p>
-      <a class="text-sm font-semibold text-primary hover:underline" href="https://github.com/seasu/lazyos">看 LazyOS 的做法 →</a>
-    </article>
-  </section>
-
-  <!-- Latest posts -->
-  <section class="max-w-5xl mx-auto px-4 sm:px-6 pb-20">
-    <div class="flex items-center justify-between mb-8">
-      <h2 class="text-2xl font-bold text-text">最新文章</h2>
-      <a href={siteUrl('/blog')} class="text-sm text-primary font-medium hover:underline underline-offset-4">
-        查看全部 →
-      </a>
-    </div>
-
-    {postsWithTime.length > 0 ? (
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 relative">
-        {postsWithTime.map(({ post, readingTime }) => (
-          <PostCard {post} {readingTime} />
+  <section id="projects" class="market-board" aria-labelledby="projects-heading">
+    <div class="market-shell">
+      <header class="market-section-head">
+        <div><p class="market-kicker"><span class="section-num">01</span> THE NOTICEBOARD</p><h2 id="projects-heading">作品與合作案例</h2></div>
+        <p>點「揭榜」看製作筆記，也可以直接試玩。</p>
+      </header>
+      <div class="poster-board">
+        {projects.map((project, i) => (
+          <article class:list={['poster', `poster-${project.id}`]}>
+            <span class="poster-pin" aria-hidden="true"></span>
+            <div class="poster-meta"><span>NO. {String(i + 1).padStart(2, '0')}</span><span>{project.category}</span></div>
+            <div class="poster-art" aria-hidden="true"><ProjectMark id={project.id} /></div>
+            <p class="poster-en" lang="en">{project.en}</p>
+            <h3>{project.name}</h3>
+            <p class="poster-hook">{project.hook}</p>
+            {project.id === 'cocoa' && <p class="collab-credit">與姚老師合作</p>}
+            <div class="poster-links">
+              <a class="poster-action" href={project.link} aria-label={`${project.action}：${project.name}`}>{project.action} <span aria-hidden="true">↗</span></a>
+              {project.repo && <a class="poster-source" href={project.repo} aria-label={`GitHub：${project.name}`}>GitHub</a>}
+            </div>
+            <details class="poster-note">
+              <summary aria-label={`揭榜：${project.name}的製作筆記`}><span>揭榜 <span class="summary-note">／ 製作筆記</span></span><span class="poster-plus" aria-hidden="true"></span></summary>
+              <div class="poster-reveal"><p>{project.note}</p></div>
+            </details>
+          </article>
         ))}
       </div>
-    ) : (
-      <p class="text-center text-text-muted py-16">文章即將上線，敬請期待！</p>
-    )}
+    </div>
+  </section>
+
+  <section class="market-shell dispatch" aria-labelledby="dispatch-title">
+    <header class="market-section-head">
+      <div><p class="market-kicker"><span class="section-num">02</span> FIELD NOTES</p><h2 id="dispatch-title">最新文章</h2></div>
+      <a href={siteUrl('/blog')} class="archive-link">查看所有文章 <span aria-hidden="true">↗</span></a>
+    </header>
+    <div class="dispatch-grid">
+      {posts.map((post) => <PostCard {post} readingTime={getReadingTime(post.body)} />)}
+    </div>
   </section>
 </BaseLayout>
