@@ -1,16 +1,17 @@
 import * as T from 'three';
 import { siteUrl } from '../readingTime';
+import { drawProjectSeal } from './projectSeal';
 
 const TAU = Math.PI * 2;
 const clamp = T.MathUtils.clamp;
 const STOP = [
-  { x:-2.6, z:5.45, y:1.72, mark:'璽', name:'SEASU WANG', color:'#ffbe84' },
-  { x:-3.84,z:-3.28,y:1.75, mark:'潮', name:'OCEAN FLOW', color:'#90e4c9' },
-  { x:-1.92,z:-3.28,y:1.75, mark:'衡', name:'DRE', color:'#abd0ff' },
-  { x:0,    z:-3.28,y:1.75, mark:'算', name:'COCOA MATH', color:'#ffbd75' },
-  { x:1.92, z:-3.28,y:1.75, mark:'衣', name:'LUMI', color:'#e8aff6' },
-  { x:3.84, z:-3.28,y:1.75, mark:'覺', name:'LAZYOS', color:'#dbe98c' },
-];
+  { x:-2.6, z:5.45, y:1.72, mark:'璽', badge:'host', plate:'#213635', name:'SEASU WANG', color:'#ffbe84' },
+  { x:-3.84,z:-3.28,y:1.75, mark:'潮', badge:'ocean', plate:'#163738', name:'OCEAN FLOW', color:'#90e4c9' },
+  { x:-1.92,z:-3.28,y:1.75, mark:'衡', badge:'dre', plate:'#1d2b46', name:'DRE', color:'#abd0ff' },
+  { x:0,    z:-3.28,y:1.75, mark:'算', badge:'cocoa', plate:'#442822', name:'COCOA MATH', color:'#ffbd75' },
+  { x:1.92, z:-3.28,y:1.75, mark:'衣', badge:'lumi', plate:'#392c47', name:'LUMI', color:'#e8aff6' },
+  { x:3.84, z:-3.28,y:1.75, mark:'覺', badge:'lazy', plate:'#2f3927', name:'LAZYOS', color:'#dbe98c' },
+] as const;
 type Hooks = { nearby: (i: number) => void; select: (i: number) => void; arrival: (i: number) => void; lost: () => void; };
 export type MarketWorld = ReturnType<typeof createMarketWorld>;
 
@@ -161,7 +162,7 @@ export function createMarketWorld(stage: HTMLElement, hooks: Hooks, reduced: boo
   const papers: T.Mesh<T.PlaneGeometry,T.MeshBasicMaterial>[]=[];
   for(const [i,s] of STOP.entries()){
     const w=i===0?1.55:1.54, h=i===0?1.69:2.04;
-    const isHost=i===0;
+    const isHost=s.badge==='host';
     // The mesh and its texture have different aspect ratios. Correct the
     // portrait mark in texture coordinates so its frame stays round in 3D.
     const roundY=(w/384)/(h/512);
@@ -170,16 +171,15 @@ export function createMarketWorld(stage: HTMLElement, hooks: Hooks, reduced: boo
       for(let n=0;n<2200;n++){g.fillStyle=n%2?'#733d2e14':'#fff6d937';g.fillRect(rnd()*384,rnd()*512,2+rnd()*10,.8+rnd());}
       g.strokeStyle='#733f31';g.lineWidth=4;g.strokeRect(16,17,352,477);
       g.lineWidth=1.5;g.strokeRect(23,24,338,463);
-      g.fillStyle='#213635';g.fillRect(41,96,302,258);
+      g.fillStyle=s.plate;g.fillRect(41,96,302,258);
       const rg=g.createRadialGradient(191,222,12,191,224,166);rg.addColorStop(0,s.color+'66');rg.addColorStop(1,s.color+'00');g.fillStyle=rg;g.fillRect(41,96,302,258);
-      g.strokeStyle=s.color;g.lineWidth=1.4;
-      if(!isHost){g.beginPath();g.arc(192,226,100,0,TAU);g.stroke();}
-      g.setLineDash([2,8]);g.beginPath();
-      if(isHost)g.ellipse(192,226,99,99*roundY,0,0,TAU);
-      else g.arc(192,226,109,0,TAU);
-      g.stroke();g.setLineDash([]);
-      g.fillStyle=s.color;g.textAlign='center';
-      if(!isHost){g.font='bold 100px "Noto Serif CJK TC","Songti TC",serif';g.fillText(s.mark,192,260);}
+      if(s.badge==='host'){
+        g.strokeStyle=s.color;g.lineWidth=1.4;
+        g.setLineDash([2,8]);g.beginPath();g.ellipse(192,226,99,99*roundY,0,0,TAU);g.stroke();g.setLineDash([]);
+      }else{
+        drawProjectSeal(g,s.badge,s.mark,s.color,roundY);
+      }
+      g.textAlign='center';
       g.fillStyle='#642e23';g.font='bold 23px monospace';g.fillText('CCSUSU   /   '+String(i).padStart(2,'0'),192,68);
       g.font='bold 27px Georgia,serif';g.fillText(s.name,192,410,310);
       g.fillRect(161,438,62,3);
