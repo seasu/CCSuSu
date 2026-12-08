@@ -1,9 +1,10 @@
 import * as T from 'three';
+import { siteUrl } from '../readingTime';
 
 const TAU = Math.PI * 2;
 const clamp = T.MathUtils.clamp;
 const STOP = [
-  { x:-2.6, z:5.45, y:1.72, mark:'蘇', name:'SEASU WANG', color:'#ffbe84' },
+  { x:-2.6, z:5.45, y:1.72, mark:'璽', name:'SEASU WANG', color:'#ffbe84' },
   { x:-3.84,z:-3.28,y:1.75, mark:'潮', name:'OCEAN FLOW', color:'#90e4c9' },
   { x:-1.92,z:-3.28,y:1.75, mark:'衡', name:'DRE', color:'#abd0ff' },
   { x:0,    z:-3.28,y:1.75, mark:'算', name:'COCOA MATH', color:'#ffbd75' },
@@ -174,6 +175,15 @@ export function createMarketWorld(stage: HTMLElement, hooks: Hooks, reduced: boo
       g.font='bold 27px Georgia,serif';g.fillText(s.name,192,410,310);
       g.fillRect(161,438,62,3);
     });
+    if(i===0){
+      const seal=new Image();
+      seal.onload=()=>{
+        const ink=map.image.getContext('2d');
+        ink.save();ink.translate(192,226);ink.rotate(-.065);ink.drawImage(seal,-83,-83,166,166);ink.restore();
+        map.needsUpdate=true;
+      };
+      seal.src=siteUrl('/favicon.svg?v=xi');
+    }
     const w=i===0?1.55:1.54, h=i===0?1.69:2.04;
     const paper=mesh(scene,new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map,toneMapped:false}),s.x,s.y,s.z+.04);
     paper.userData.stop=i;paper.rotation.z=i===0?-.015:(i%2===0?.019:-.017);papers.push(paper);

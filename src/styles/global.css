@@ -72,7 +72,7 @@
 .studio-nav { min-height: 70px; }
 .studio-brand { display: inline-flex; align-items: center; gap: .7rem; white-space: nowrap; font: 700 1.06rem var(--mono); }
 .studio-brand-sub { color: #d3b184; font: 500 .67rem var(--mono); letter-spacing: .1em; }
-.studio-stamp { display: inline-grid; place-items: center; inline-size: 32px; block-size: 32px; border: 3px double #ffdfad; background: #983d29; color: #fff0d5; border-radius: 5px; font: 800 1.05rem var(--display); }
+.studio-stamp { display: block; inline-size: 32px; block-size: 32px; flex: none; }
 .studio-links, .studio-footer-links { display: flex; align-items: center; gap: clamp(.6rem, 2.5vw, 2.1rem); }
 .studio-links a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: .2rem; font-size: .94rem; font-weight: 600; }
 .studio-links a[aria-current], .studio-links a:hover, .studio-github:hover, .studio-footer a:hover { color: #ffd192; text-decoration: underline; text-underline-offset: .3em; }

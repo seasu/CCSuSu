@@ -68,3 +68,6 @@ body:has(.fps-dialog[open]) { overflow: hidden; }
   .fps-overlay { inset-block: 4.2rem calc(var(--safe-bottom) + 5.6rem); }
 }
 @media (prefers-reduced-motion: reduce) { .fps-scroll { animation: none; } }
+
+/* Give the sign the entire sightline once a visitor can read it. */
+.fps-frame:has(.fps-near:not([hidden])) .fps-hint { visibility: hidden; }

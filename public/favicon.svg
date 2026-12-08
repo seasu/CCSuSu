@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="10" fill="#983d29"/><rect x="7" y="7" width="50" height="50" rx="6" fill="none" stroke="#ffddad" stroke-width="2"/><path d="M24 18v28m16-28v28M15 24h34M16 39h32M32 14v36" fill="none" stroke="#fff0d5" stroke-width="3" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="璽">
+  <title>璽</title>
+  <path fill="#a63526" d="M9 3l76 1q8 0 8 9l-1 71q0 8-8 8l-72 1q-9 0-9-8l1-72Q4 4 9 3Z"/>
+  <path fill="none" stroke="#ffe5ba" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M13 10l69 1 4 4-1 66-5 4-64 1-6-5 1-65Z"/>
+  <g fill="none" stroke="#fff0ce" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M29 19h38M42 19l-15 7m27-7 15 7M24 59V31h48v28M48 31v28"/>
+    <path stroke-width="2.6" d="m29 36 5 6m0-6-5 6m9-6 5 6m0-6-5 6m15-6 5 6m0-6-5 6m9-6 5 6m0-6-5 6M29 48l5 6m0-6-5 6m9-6 5 6m0-6-5 6m15-6 5 6m0-6-5 6m9-6 5 6m0-6-5 6"/>
+    <path d="M34 62h29m-27 9h25M30 80h36M48 62v18m9-6 4 3"/>
+  </g>
+  <path d="m7 23 4-3m72 24 5-3m-32 46 5 1m-48-29 3 2m54-53 3-2" fill="none" stroke="#a63526" stroke-width="1.5" stroke-linecap="round"/>
+</svg>
