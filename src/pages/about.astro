@@ -1,48 +1,97 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { siteUrl } from '../lib/readingTime';
+
+const projects = [
+  { name: '可可數學探險學院', kind: '教學合作', href: 'https://yaomi-teacher.github.io/math-classes/',
+    description: '姚老師主導教學與教材設計，我協助把課後練習做成互動關卡。孩子可以按年級選題，也能進校園 RPG 探索。' },
+  { name: '洋流：起源', kind: '實境遊戲', href: 'https://seasu.github.io/ocean-flow/',
+    description: '把台北的老街、古蹟和步道做成冒險地圖，讓人走過的路成為遊戲裡的進度。' },
+  { name: 'Democratic Risk Engine', kind: '公民科技', href: 'https://seasu.github.io/democratic-risk-engine/',
+    description: '用公開資料觀測制度運作，也透過遊戲讓人自己找線索、練習判讀證據。' },
+  { name: 'LUMI', kind: '數位衣櫥', href: 'https://github.com/seasu/LUMI',
+    description: '從「相簿即資料庫」出發，看看已經拍過的照片能不能幫人做穿搭和消費決定。' },
+  { name: 'LazyOS', kind: 'AI 協作方法', href: 'https://github.com/seasu/lazyos',
+    description: '把目標、驗收條件和做過的決定留在專案裡，讓不同 AI 接手時不用從頭解釋。' },
+];
 ---
 
-<BaseLayout title="關於" description="關於 CCSuSu 與 AI 開發日誌">
-  <section class="max-w-3xl mx-auto px-4 sm:px-6 py-12">
-    <p class="journal-eyebrow">ABOUT</p>
-    <h1 class="text-3xl font-bold text-text mb-8">關於這個部落格</h1>
-
-    <a href={siteUrl('/?market=3d&stop=host')} class="btn-outline mb-7">走進 3D 夜市認識我 ↗</a>
-
-    <div class="prose-blog">
+<BaseLayout title="關於 Seasu" description="我是 Seasu Wang。從 Web／App 工程師、系統分析到專案管理，現在用 AI 把點子做成可以試用的網站、工具和遊戲。">
+  <div class="about-page">
+    <header class="journal-header about-intro">
+      <p class="journal-eyebrow">ABOUT / CCSUSU</p>
+      <h1>我是 Seasu Wang</h1>
+      <p class="about-lead">我喜歡把生活裡的問題，做成可以親手試的產品。</p>
       <p>
-        我是 <strong>CCSuSu</strong>，一個對 AI 輔助開發充滿熱情的軟體工程師。
-        這個部落格記錄了我在實際專案中運用 Claude、GPT 等 AI 工具的心路歷程。
+        我從寫 Web 和 App 做起，後來做系統分析與專案管理，也帶過團隊把交易平台做上線。
+        現在，我把這些經驗拿來做自己的作品，也跟不同領域的人合作。像姚老師原本就有自己的數學教法，我陪她把它做成孩子能自己闖的關卡。
       </p>
+      <div class="about-actions">
+        <a href="#collaborate" class="btn-primary">聊聊合作 <span aria-hidden="true">↓</span></a>
+        <a href={siteUrl('/?market=3d&stop=host')} class="btn-outline">走進 3D 夜市認識我 <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
 
-      <h2>為什麼寫這個部落格？</h2>
-      <p>
-        AI 工具正在改變軟體開發的每一個環節。我相信「公開紀錄」是最好的學習方式——
-        不論是成功的實踐還是踩過的坑，都值得被寫下來。
-      </p>
-
-      <h2>主要主題</h2>
-      <ul>
-        <li>🤖 LLM 在開發流程中的實際應用</li>
-        <li>⚡ 前端技術（Astro、React、Tailwind CSS）</li>
-        <li>🐍 Python 後端與資料處理</li>
-        <li>🔧 DevOps 與自動化（GitHub Actions、Docker）</li>
+    <section class="about-section" aria-labelledby="work-heading">
+      <p class="journal-eyebrow">01 / SELECTED WORK</p>
+      <h2 id="work-heading">我最近在做什麼</h2>
+      <ul class="about-works">
+        {projects.map(project => <li>
+          <div class="work-label">{project.kind}</div>
+          <div>
+            <h3><a href={project.href}>{project.name} <span aria-hidden="true">↗</span></a></h3>
+            <p>{project.description}</p>
+          </div>
+        </li>)}
       </ul>
+    </section>
 
-      <h2>聯絡方式</h2>
-      <p>
-        歡迎透過 <a href="https://github.com/seasu/ccsusu">GitHub</a> 與我聯絡。
-      </p>
-      <h2>網站印章</h2>
-      <p>
-        現行的「璽」是手繪幾何字印。分頁小圖示用細線，頁首與頁尾用粗線，夜市自介牌用特粗線。
-      </p>
-      <p>
-        舊版<a href={siteUrl('/favicon.svg?v=zhuwen')}>「璽璽書書」方印</a>採用<a href="https://xiaoxue.iis.sinica.edu.tw/chongxi/">崇羲篆體</a>的原字形。
-        字型由王心怡書寫，中央研究院「小學堂」製作，依
-        <a href="https://xiaoxue.iis.sinica.edu.tw/chongxi/copyright.htm">CC BY-ND 3.0 台灣及其後版本</a>授權使用。
-      </p>
-    </div>
-  </section>
+    <section class="about-section" aria-labelledby="method-heading">
+      <p class="journal-eyebrow">02 / HOW I WORK</p>
+      <h2 id="method-heading">快速開發，快速驗證，持續更新</h2>
+      <p>我會先挑出最想驗證的一個問題，用 AI 做出能試的版本，再拿給要用的人看。他們在哪一步卡住、下次會不會想再用，比第一版有多少功能更值得追。做對的留下，猜錯的就改。</p>
+      <p>這裡也記錄我怎麼做這些取捨，包括哪些做法沒用。<a href={siteUrl('/blog')}>讀開發筆記 <span aria-hidden="true">↗</span></a></p>
+    </section>
+
+    <section id="collaborate" class="about-section about-contact" aria-labelledby="collaborate-heading">
+      <p class="journal-eyebrow">03 / BUILD TOGETHER</p>
+      <h2 id="collaborate-heading">有個點子想做成網頁？</h2>
+      <p>如果你是老師，或在自己的工作裡發現一個值得解決的問題，想做成互動教材、實用工具或可試玩的原型，我可以陪你釐清第一版該做什麼，再把它做出來。</p>
+      <p>可以先在 GitHub 留三句：想給誰用、現在卡在哪、最想讓對方試哪一步。不用先寫規格書。留言是公開的，先不要放學生資料或未公開內容。</p>
+      <a href="https://github.com/seasu/CCSuSu/issues" class="btn-outline">在 GitHub 留下合作想法 <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <details class="about-colophon">
+      <summary>CCSuSu 的名字和印章</summary>
+      <p>CCSuSu 是「璽璽書書」。我把「璽」的筆畫畫成連到外框的幾何字印。首頁和夜市裡是透明圓印，其餘依使用尺寸選不同線寬的方印。</p>
+      <p>舊版<a href={siteUrl('/favicon.svg?v=zhuwen')}>「璽璽書書」方印</a>採用<a href="https://xiaoxue.iis.sinica.edu.tw/chongxi/">崇羲篆體</a>的原字形。字型由王心怡書寫，中央研究院「小學堂」製作，依<a href="https://xiaoxue.iis.sinica.edu.tw/chongxi/copyright.htm">CC BY-ND 3.0 台灣及其後版本</a>授權使用。</p>
+    </details>
+  </div>
 </BaseLayout>
+
+<style>
+  .about-page { width: min(100% - 2.5rem, 47rem); margin-inline: auto; padding-block: clamp(2.5rem,7vw,5.5rem) 4rem; }
+  .about-intro h1 { font: 900 clamp(2.15rem,6vw,4.25rem)/1.18 var(--display); letter-spacing: -.04em; margin-bottom: .7rem; }
+  .about-intro .about-lead { font: 780 clamp(1.28rem,3vw,1.65rem)/1.5 var(--display); margin-bottom: .8rem; color: #733626; }
+  .about-page p:not(.journal-eyebrow) { max-width: 41rem; line-height: 1.78; margin-top: .55rem; }
+  .about-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.25rem; }
+  .about-actions a, .about-contact > a { min-height: 44px; }
+  .about-section { margin-top: 2.7rem; border-top: 1px solid #d6bda3; padding-top: 1.6rem; }
+  .about-section h2 { font: 850 clamp(1.45rem,4vw,2.18rem)/1.33 var(--display); }
+  .about-works { margin-top: 1rem; }
+  .about-works li { border-top: 1px solid #e2d2bc; display: grid; grid-template-columns: 6rem minmax(0,1fr); gap: .35rem 1rem; padding-block: .8rem; }
+  .about-works li:last-child { border-bottom: 1px solid #e2d2bc; }
+  .work-label { color: #754834; font-weight: 750; font-size: .78rem; padding-top: .24rem; }
+  .about-works h3 { font-size: 1.04rem; font-weight: 850; overflow-wrap: anywhere; }
+  .about-works li p { margin-top: .2rem; }
+  .about-page a:not([class]) { color: #822f22; text-decoration: underline; text-underline-offset: .2em; }
+  .about-page a:not([class]):hover { color: #502318; }
+  .about-contact { background: #eee7d7; padding: 1.4rem 1.15rem 1.55rem; border-left: 3px solid #a54732; border-top: 0; }
+  .about-contact > a { margin-top: 1rem; border-color: #bd9276; }
+  .about-colophon { margin-top: 2.5rem; border-top: 1px solid #d6bda3; padding-top: .65rem; color: #574a40; font-size: .88rem; }
+  .about-colophon summary { color: #733626; font-weight: 750; padding-block: .55rem; cursor: pointer; }
+  @media (max-width: 530px) {
+    .about-works li { grid-template-columns: minmax(0,1fr); gap: .15rem; }
+    .about-works p { font-size: .92rem; }
+  }
+</style>
