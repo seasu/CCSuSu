@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="璽：轉筆連框單字印">
+  <title>璽：轉筆連框單字印</title>
+  <desc>上爾下玉。十九筆借由原有的筆畫交會連入外緣。撇、點和收鉤保持方向。</desc>
+  <rect x="2" y="2" width="116" height="116" rx="22" fill="#f6ecda"/>
+  <g fill="none" stroke="#a13426" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="7" y="7" width="106" height="106" rx="21" stroke-width="3.05"/>
+    <g stroke-width="2.7">
+      <path d="M7 30C18 30 15 21 30 21H90C105 21 102 30 113 30"/>
+      <path d="M42 21C41 28 32 33 23 35"/>
+      <path d="M78 21C79 27 86 29 94 34"/>
+      <path d="M18 41V70Q18 76 7 78"/>
+      <path d="M7 47C14 47 13 40 26 40H94Q104 40 104 50V71Q104 77 96 77"/>
+      <path d="M60 40V74"/>
+      <path d="M23 44Q33 46 44 56"/>
+      <path d="M49 40Q43 51 25 56Q21 57 18 57"/>
+      <path d="M23 57Q35 61 44 71"/>
+      <path d="M50 54Q44 67 26 72Q22 73 18 70"/>
+      <path d="M66 44Q77 46 89 56"/>
+      <path d="M95 40Q88 51 69 56Q64 57 60 57"/>
+      <path d="M66 57Q78 61 89 71"/>
+      <path d="M95 54Q89 68 69 72Q65 74 60 74"/>
+      <path d="M7 88C17 88 20 83 31 83H94"/>
+      <path d="M28 93H91C101 93 107 88 113 88"/>
+      <path d="M60 83V104"/>
+      <path d="M83.5 98.4Q87.5 99.5 92 104.18"/>
+      <path d="M25 113Q29 104 39 104H89Q99 104 104 107"/>
+    </g>
+  </g>
+</svg>

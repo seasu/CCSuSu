@@ -170,10 +170,7 @@ export function createMarketWorld(stage: HTMLElement, hooks: Hooks, reduced: boo
       g.strokeStyle=s.color;g.lineWidth=1.4;
       g.beginPath();g.arc(192,226,100,0,TAU);g.stroke();
       g.setLineDash([2,8]);g.beginPath();g.arc(192,226,109,0,TAU);g.stroke();g.setLineDash([]);
-      g.fillStyle=s.color;g.textAlign='center';g.font='bold 100px "Noto Serif CJK TC","Songti TC",serif';if(i===0){
-        g.font='bold 54px "Noto Serif CJK TC","Songti TC",serif';
-        g.fillText('書璽',192,218);g.fillText('書璽',192,277);
-      } else g.fillText(s.mark,192,260);
+      g.fillStyle=s.color;g.textAlign='center';g.font='bold 100px "Noto Serif CJK TC","Songti TC",serif';g.fillText(s.mark,192,260);
       g.fillStyle='#642e23';g.font='bold 23px monospace';g.fillText('CCSUSU   /   '+String(i).padStart(2,'0'),192,68);
       g.font='bold 27px Georgia,serif';g.fillText(s.name,192,410,310);
       g.fillRect(161,438,62,3);
@@ -185,7 +182,7 @@ export function createMarketWorld(stage: HTMLElement, hooks: Hooks, reduced: boo
         ink.save();ink.translate(192,226);ink.rotate(-.065);ink.drawImage(seal,-83,-83,166,166);ink.restore();
         map.needsUpdate=true;
       };
-      seal.src=siteUrl('/favicon.svg?v=zhuwen');
+      seal.src=siteUrl('/seals/xi-c.svg');
     }
     const w=i===0?1.55:1.54, h=i===0?1.69:2.04;
     const paper=mesh(scene,new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map,toneMapped:false}),s.x,s.y,s.z+.04);
