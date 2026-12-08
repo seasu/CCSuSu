@@ -9,7 +9,7 @@ const path = Astro.url.pathname;
 ---
 <header class="studio-header">
   <nav class="studio-nav" aria-label="主要導覽">
-    <a href={siteUrl('/')} class="studio-brand" aria-label="CCSuSu 首頁"><img class="studio-stamp" src={siteUrl('/favicon.svg?v=xi')} width="32" height="32" alt="" /><span>CCSuSu<span class="studio-brand-sub"> / STUDIO</span></span></a>
+    <a href={siteUrl('/')} class="studio-brand" aria-label="CCSuSu 首頁"><img class="studio-stamp" src={siteUrl('/favicon.svg?v=chongxi')} width="32" height="32" alt="" /><span>CCSuSu<span class="studio-brand-sub"> / STUDIO</span></span></a>
     <ul class="studio-links">
       {links.map(({ href, label }) => <li><a href={href} aria-current={!href.includes('#') && (path === href || path.startsWith(href + '/')) ? 'page' : undefined}>{label}</a></li>)}
     </ul>
