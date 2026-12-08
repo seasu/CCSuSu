@@ -28,6 +28,7 @@ export function attachMarket(root: HTMLElement) {
   function announce(i:number) {
     near=i;
     nearBtn.hidden=i<0||active>=0||!animated;
+    nearBtn.classList.toggle("fps-near-host",i===0);
     if(i>=0) nearBtn.textContent=(i===0?'認識 Seasu':`揭榜：${stopBtns[i].textContent?.trim().slice(2).trim()}`)+(isTouch()?'':'  [F]');
   }
   function reveal(i:number) {

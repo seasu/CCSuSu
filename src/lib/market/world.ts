@@ -160,6 +160,11 @@ export function createMarketWorld(stage: HTMLElement, hooks: Hooks, reduced: boo
 
   const papers: T.Mesh<T.PlaneGeometry,T.MeshBasicMaterial>[]=[];
   for(const [i,s] of STOP.entries()){
+    const w=i===0?1.55:1.54, h=i===0?1.69:2.04;
+    const isHost=i===0;
+    // The mesh and its texture have different aspect ratios. Correct the
+    // portrait mark in texture coordinates so its frame stays round in 3D.
+    const roundY=(w/384)/(h/512);
     const map=texture(384,512,g=>{
       const gr=g.createRadialGradient(207,150,20,207,235,310);gr.addColorStop(0,'#ffeab8');gr.addColorStop(1,'#c99369');g.fillStyle=gr;g.fillRect(0,0,384,512);
       for(let n=0;n<2200;n++){g.fillStyle=n%2?'#733d2e14':'#fff6d937';g.fillRect(rnd()*384,rnd()*512,2+rnd()*10,.8+rnd());}
@@ -168,23 +173,35 @@ export function createMarketWorld(stage: HTMLElement, hooks: Hooks, reduced: boo
       g.fillStyle='#213635';g.fillRect(41,96,302,258);
       const rg=g.createRadialGradient(191,222,12,191,224,166);rg.addColorStop(0,s.color+'66');rg.addColorStop(1,s.color+'00');g.fillStyle=rg;g.fillRect(41,96,302,258);
       g.strokeStyle=s.color;g.lineWidth=1.4;
-      g.beginPath();g.arc(192,226,100,0,TAU);g.stroke();
-      g.setLineDash([2,8]);g.beginPath();g.arc(192,226,109,0,TAU);g.stroke();g.setLineDash([]);
-      g.fillStyle=s.color;g.textAlign='center';g.font='bold 100px "Noto Serif CJK TC","Songti TC",serif';g.fillText(s.mark,192,260);
+      if(!isHost){g.beginPath();g.arc(192,226,100,0,TAU);g.stroke();}
+      g.setLineDash([2,8]);g.beginPath();
+      if(isHost)g.ellipse(192,226,99,99*roundY,0,0,TAU);
+      else g.arc(192,226,109,0,TAU);
+      g.stroke();g.setLineDash([]);
+      g.fillStyle=s.color;g.textAlign='center';
+      if(!isHost){g.font='bold 100px "Noto Serif CJK TC","Songti TC",serif';g.fillText(s.mark,192,260);}
       g.fillStyle='#642e23';g.font='bold 23px monospace';g.fillText('CCSUSU   /   '+String(i).padStart(2,'0'),192,68);
       g.font='bold 27px Georgia,serif';g.fillText(s.name,192,410,310);
       g.fillRect(161,438,62,3);
     });
-    if(i===0){
+    if(isHost){
       const seal=new Image();
       seal.onload=()=>{
         const ink=map.image.getContext('2d');
-        ink.save();ink.translate(192,226);ink.rotate(-.065);ink.drawImage(seal,-83,-83,166,166);ink.restore();
+        const sealWidth=188,sealHeight=sealWidth*roundY;
+        ink.drawImage(seal,192-sealWidth/2,226-sealHeight/2,sealWidth,sealHeight);
         map.needsUpdate=true;
       };
-      seal.src=siteUrl('/seals/xi-c.svg');
+      seal.onerror=()=>{
+        const ink=map.image.getContext('2d');
+        ink.save();
+        ink.fillStyle=s.color;ink.textAlign='center';ink.textBaseline='middle';
+        ink.font='bold 100px "Noto Serif CJK TC","Songti TC",serif';
+        ink.fillText(s.mark,192,226);ink.restore();
+        map.needsUpdate=true;
+      };
+      seal.src=siteUrl('/seals/xi-market-round.svg');
     }
-    const w=i===0?1.55:1.54, h=i===0?1.69:2.04;
     const paper=mesh(scene,new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map,toneMapped:false}),s.x,s.y,s.z+.04);
     paper.userData.stop=i;paper.rotation.z=i===0?-.015:(i%2===0?.019:-.017);papers.push(paper);
     const pin=mesh(scene,sphere,gold,s.x,s.y+h/2-.12,s.z+.09);pin.scale.setScalar(.033);
