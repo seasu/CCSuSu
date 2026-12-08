@@ -185,7 +185,7 @@ export function createMarketWorld(stage: HTMLElement, hooks: Hooks, reduced: boo
         ink.save();ink.translate(192,226);ink.rotate(-.065);ink.drawImage(seal,-83,-83,166,166);ink.restore();
         map.needsUpdate=true;
       };
-      seal.src=siteUrl('/favicon.svg?v=chongxi');
+      seal.src=siteUrl('/favicon.svg?v=zhuwen');
     }
     const w=i===0?1.55:1.54, h=i===0?1.69:2.04;
     const paper=mesh(scene,new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map,toneMapped:false}),s.x,s.y,s.z+.04);
