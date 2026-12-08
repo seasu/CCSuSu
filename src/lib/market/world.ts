@@ -149,12 +149,12 @@ export function createMarketWorld(stage: HTMLElement, hooks: Hooks, reduced: boo
     box(parent,dark,x,y,z-.045,w+.13,h+.12,.16);
     return mesh(parent,new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map}),x,y,z+.041);
   }
-  signLabel('作品布告欄','CCSUSU  /  THE NOTICEBOARD',4.7,.77,board,0,3.37,.32);
+  signLabel('作品布告欄','CCSUSU  /  THE NOTICEBOARD',4.7,.66,board,0,3.29,.51);
   const host=group(STOP[0].x,0,5.05);
   for(const x of [-1.11,1.11]) {box(host,stone,x,.11,0,.45,.23,.51);box(host,wood,x,1.38,0,.18,2.71,.26);}
   box(host,dark,0,1.69,.06,2.42,1.9,.22);
   roof(host,2.87,1.27,2.83,.36);
-  signLabel('認識我','MEET  THE  MAKER',1.9,.49,host,0,2.65,.49);
+  signLabel('認識我','MEET  THE  MAKER',1.9,.43,host,0,2.78,.86);
   lantern(host,-1.28,2.45,.45,.8,true);
 
   const papers: T.Mesh<T.PlaneGeometry,T.MeshBasicMaterial>[]=[];
@@ -216,11 +216,11 @@ export function createMarketWorld(stage: HTMLElement, hooks: Hooks, reduced: boo
   sparks.set(baseline);sparksGeo.setAttribute('position',new T.BufferAttribute(sparks,3));
   scene.add(new T.Points(sparksGeo,new T.PointsMaterial({map:glow,transparent:true,opacity:.73,size:.16,color:'#ffc468',depthWrite:false,blending:T.AdditiveBlending})));
 
-  // Batch fixed timber, walls, and window lattices by material before drawing.
+  // Batch fixed timber, walls, and window lattices. Roof tiles are already instanced.
   scene.updateMatrixWorld(true);
   const batches=new Map<T.Material,T.Mesh[]>();
   scene.traverse(o=>{
-    if(!(o instanceof T.Mesh)||o.geometry!==boxGeo||Array.isArray(o.material)||o.parent?.userData.animated)return;
+    if(!(o instanceof T.Mesh)||o instanceof T.InstancedMesh||o.geometry!==boxGeo||Array.isArray(o.material)||o.parent?.userData.animated)return;
     if(!batches.has(o.material))batches.set(o.material,[]);
     batches.get(o.material)!.push(o);
   });
