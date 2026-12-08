@@ -1,0 +1,59 @@
+---
+import { siteUrl } from '../lib/readingTime';
+import '../styles/market-fps.css';
+
+interface Stop { id: string; name: string; hook: string; action: string; link: string; note: string; }
+const { projects } = Astro.props as { projects: Stop[] };
+const stops = [
+  { id: 'host', name: '我是 Seasu', hook: '把好點子，做成可以親手試的東西。',
+    note: '從寫 Web 和 App、做系統分析，到帶團隊做產品，我最喜歡的還是把一個想法變成能用的東西。現在我用 AI 和不同領域的人做原型：遊戲、公共議題、數學教材，都可以從一個生活裡的問題開始。',
+    action: '讀完整自我介紹', link: siteUrl('/about') },
+  ...projects,
+];
+---
+<night-market>
+  <button type="button" data-market-launch class="market-primary fps-launch" hidden>
+    <span class="fps-pixel" aria-hidden="true"></span> 走進 3D 夜市 <span aria-hidden="true">↗</span>
+  </button>
+  <dialog data-market-dialog class="fps-dialog" aria-labelledby="fps-title">
+    <div class="fps-frame">
+      <div class="fps-stage" style={`--fps-poster: url(${siteUrl("/night-market.webp")})`} data-stage aria-hidden="true"></div>
+      <div class="fps-vignette" aria-hidden="true"></div>
+      <header class="fps-top">
+        <div class="fps-brand"><p class="fps-code"><span></span> CCSUSU / NIGHT MARKET</p><h2 id="fps-title">夜遊作品市集</h2></div>
+        <div class="fps-top-links"><a href={siteUrl('/blog')}>讀文章 ↗</a><button type="button" data-market-close autofocus aria-label="離開夜市">離開 <span aria-hidden="true">×</span></button></div>
+      </header>
+      <div class="fps-hint" data-hint role="status">點亮市集的燈籠中…</div>
+      <p class="fps-crosshair" data-crosshair hidden aria-hidden="true">＋</p>
+      <button type="button" class="fps-near" data-near hidden></button>
+      <div class="fps-controls" data-controls hidden aria-label="移動控制">
+        <button type="button" data-move="w" aria-label="向前走">↑</button>
+        <button type="button" data-move="a" aria-label="向左走">←</button>
+        <button type="button" data-move="s" aria-label="向後走">↓</button>
+        <button type="button" data-move="d" aria-label="向右走">→</button>
+      </div>
+      <div class="fps-overlay" data-overlay hidden>
+        {stops.map((stop, i) => (
+          <section class:list={['fps-scroll', `fps-scroll-${stop.id}`]} data-stop-card={i} hidden aria-labelledby={`fps-heading-${i}`}>
+            <div class="fps-paper-top"><span>告示 {String(i).padStart(2, '0')} / 05</span><button type="button" data-card-close aria-label="收起告示">×</button></div>
+            <p class="fps-paper-label">{i === 0 ? '市集主人' : '作品檔案'}</p>
+            <h3 id={`fps-heading-${i}`}>{stop.name}</h3>
+            <p class="fps-paper-hook">{stop.hook}</p><p class="fps-paper-note">{stop.note}</p>
+            <a href={stop.link}>{stop.action} <span aria-hidden="true">↗</span></a>
+          </section>
+        ))}
+      </div>
+      <nav class="fps-dock" aria-label="市集站點">
+        <p class="fps-dock-label"><span>市集地圖</span><span data-progress>已揭榜 0 / 6</span></p>
+        <div class="fps-stops">{stops.map((stop, i) => (
+          <button type="button" data-stop={i}><span>{String(i).padStart(2, '0')}</span>{i === 0 ? '認識我' : stop.id === 'dre' ? 'DRE' : stop.id === 'cocoa' ? '可可數學' : stop.name}</button>
+        ))}</div>
+      </nav>
+    </div>
+  </dialog>
+</night-market>
+
+<script>
+  import { attachMarket } from '../lib/market/interface';
+  document.querySelectorAll('night-market').forEach((root) => attachMarket(root as HTMLElement));
+</script>

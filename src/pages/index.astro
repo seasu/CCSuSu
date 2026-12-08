@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
 import ProjectMark from '../components/ProjectMark.astro';
+import NightMarket from '../components/NightMarket.astro';
 import '../styles/market.css';
 import { getReadingTime, siteUrl } from '../lib/readingTime';
 
@@ -33,7 +34,7 @@ const projects = [
 ];
 ---
 <BaseLayout title="作品市集" description="我是 Seasu。這裡是我的作品市集：實境遊戲、公民科技、互動教材，以及用 AI 做產品的實戰紀錄。">
-  <section class="market-hero" aria-labelledby="market-title">
+  <section id="night-market" class="market-hero" aria-labelledby="market-title">
     <div class="market-scenery" aria-hidden="true">
       <img src={siteUrl('/night-market.webp')} alt="" width="1450" height="967" fetchpriority="high" />
       <span class="lantern-halo"></span>
@@ -46,8 +47,8 @@ const projects = [
         <p class="market-lead">把生活裡的問題，<br />做成可以試用的產品。</p>
         <p class="market-intro">我是 Seasu。我用 AI 做產品，也陪有想法的人把點子做成網頁。這裡有你能親手試的作品，也有我做完之後的筆記。</p>
         <div class="hero-actions">
-          <a href="#projects" class="market-primary">逛作品 <span aria-hidden="true">↓</span></a>
-          <a href={siteUrl('/blog')} class="market-secondary">讀文章 <span aria-hidden="true">↗</span></a>
+          <NightMarket {projects} />
+          <a href="#projects" class="market-secondary">直接看作品 <span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <details class="market-cat">

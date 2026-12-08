@@ -11,7 +11,8 @@
   "dependencies": {
     "@astrojs/mdx": "^4.0.0",
     "@astrojs/sitemap": "^3.2.1",
-    "astro": "^5.5.0"
+    "astro": "^5.5.0",
+    "three": "0.187.0"
   },
   "devDependencies": {
     "@astrojs/tailwind": "^5.1.4",
