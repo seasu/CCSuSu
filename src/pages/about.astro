@@ -2,29 +2,40 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { siteUrl } from '../lib/readingTime';
 
+const expertise = [
+  { label: '交易所與 Web3', text: '參與過加密貨幣交易所從 0 到 1，也帶團隊上線 P2P 交易所、白牌交易所和多款 Web3 B2B 產品。' },
+  { label: '風控與數據', text: '規劃交易所風控系統、跨平台自動化對帳和風控儀表板，熟悉 SQL、ClickHouse、StarRocks、PostgreSQL 和 Metabase。' },
+  { label: '產品與專案', text: '從需求、PRD、線框圖到發布管理，用 Agile／Scrum 串起工程、設計和業務團隊。' },
+  { label: 'AI 協作開發', text: '用 Claude Code、Gemini、ChatGPT 等多代理分工，一個人把產品從原型做到雙平台上架。' },
+];
+
 const projects = [
-  { name: '可可數學探險學院', kind: '教學合作', href: 'https://yaomi-teacher.github.io/math-classes/',
-    description: '姚老師主導教學與教材設計，我協助把課後練習做成互動關卡。孩子可以按年級選題，也能進校園 RPG 探索。' },
   { name: '洋流：起源', kind: '實境遊戲', href: 'https://seasu.github.io/ocean-flow/',
     description: '把台北的老街、古蹟和步道做成冒險地圖，讓人走過的路成為遊戲裡的進度。' },
+  { name: 'Magic Sticker', kind: 'AI 貼圖 App', href: 'https://magic-sticker-8eaf4.web.app/',
+    description: '選一張照片，AI 就做出一整組 LINE 貼圖。用一支手機和 Claude Code 在 30 天內做到 iOS、Android 雙平台上架。' },
+  { name: 'LUMI', kind: '數位衣櫥', href: 'https://seasu.github.io/LUMI/',
+    description: '從「相簿即資料庫」出發，看看已經拍過的照片能不能幫人做穿搭和消費決定。' },
+  { name: '可可數學探險學院', kind: '教學合作', href: 'https://yaomi-teacher.github.io/math-classes/',
+    description: '姚老師主導教學與教材設計，我協助把課後練習做成互動關卡。孩子可以按年級選題，也能進校園 RPG 探索。' },
   { name: 'Democratic Risk Engine', kind: '公民科技', href: 'https://seasu.github.io/democratic-risk-engine/',
     description: '用公開資料觀測制度運作，也透過遊戲讓人自己找線索、練習判讀證據。' },
-  { name: 'LUMI', kind: '數位衣櫥', href: 'https://github.com/seasu/LUMI',
-    description: '從「相簿即資料庫」出發，看看已經拍過的照片能不能幫人做穿搭和消費決定。' },
   { name: 'LazyOS', kind: 'AI 協作方法', href: 'https://github.com/seasu/lazyos',
     description: '把目標、驗收條件和做過的決定留在專案裡，讓不同 AI 接手時不用從頭解釋。' },
 ];
 ---
 
-<BaseLayout title="關於 Seasu" description="我是 Seasu Wang。從 Web／App 工程師、系統分析到專案管理，現在用 AI 把點子做成可以試用的網站、工具和遊戲。">
+<BaseLayout title="關於 Seasu" description="我是 Seasu Wang，十多年軟體經驗的資深產品與專案經理，專長交易所與 Web3、風控與數據分析，現在用 AI 把點子做成可以試用的 App、網站和遊戲。">
   <div class="about-page">
     <header class="journal-header about-intro">
       <p class="journal-eyebrow">ABOUT / CCSUSU</p>
       <h1>我是 Seasu Wang</h1>
-      <p class="about-lead">我喜歡把生活裡的問題，做成可以親手試的產品。</p>
+      <p class="about-lead">資深產品與專案經理，用 AI 把點子做成可以親手試的產品。</p>
       <p>
-        我從寫 Web 和 App 做起，後來做系統分析與專案管理，也帶過團隊把交易平台做上線。
-        現在，我把這些經驗拿來做自己的作品，也跟不同領域的人合作。像姚老師原本就有自己的數學教法，我陪她把它做成孩子能自己闖的關卡。
+        我做軟體十多年，從 Web 和 App 工程師、系統分析走到產品與專案管理。在幣託待了七年，帶 20 人的團隊推出 BitoPro P2P 交易所；之後做 Web3 產品，現在專注在加密貨幣交易所的風控與數據產品。
+      </p>
+      <p>
+        工作之外，我用 AI 把自己的點子做成能用的東西，也跟不同領域的人合作。像姚老師原本就有自己的數學教法，我陪她把它做成孩子能自己闖的關卡。
       </p>
       <div class="about-actions">
         <a href="#collaborate" class="btn-primary">聊聊合作 <span aria-hidden="true">↓</span></a>
@@ -32,8 +43,19 @@ const projects = [
       </div>
     </header>
 
+    <section class="about-section" aria-labelledby="skills-heading">
+      <p class="journal-eyebrow">01 / EXPERTISE</p>
+      <h2 id="skills-heading">我擅長什麼</h2>
+      <ul class="about-works">
+        {expertise.map(item => <li>
+          <div class="work-label">{item.label}</div>
+          <div><p>{item.text}</p></div>
+        </li>)}
+      </ul>
+    </section>
+
     <section class="about-section" aria-labelledby="work-heading">
-      <p class="journal-eyebrow">01 / SELECTED WORK</p>
+      <p class="journal-eyebrow">02 / SELECTED WORK</p>
       <h2 id="work-heading">我最近在做什麼</h2>
       <ul class="about-works">
         {projects.map(project => <li>
@@ -47,14 +69,14 @@ const projects = [
     </section>
 
     <section class="about-section" aria-labelledby="method-heading">
-      <p class="journal-eyebrow">02 / HOW I WORK</p>
+      <p class="journal-eyebrow">03 / HOW I WORK</p>
       <h2 id="method-heading">快速開發，快速驗證，持續更新</h2>
       <p>我會先挑出最想驗證的一個問題，用 AI 做出能試的版本，再拿給要用的人看。他們在哪一步卡住、下次會不會想再用，比第一版有多少功能更值得追。做對的留下，猜錯的就改。</p>
       <p>這裡也記錄我怎麼做這些取捨，包括哪些做法沒用。<a href={siteUrl('/blog')}>讀開發筆記 <span aria-hidden="true">↗</span></a></p>
     </section>
 
     <section id="collaborate" class="about-section about-contact" aria-labelledby="collaborate-heading">
-      <p class="journal-eyebrow">03 / BUILD TOGETHER</p>
+      <p class="journal-eyebrow">04 / BUILD TOGETHER</p>
       <h2 id="collaborate-heading">有個點子想做成網頁？</h2>
       <p>如果你是老師，或在自己的工作裡發現一個值得解決的問題，想做成互動教材、實用工具或可試玩的原型，我可以陪你釐清第一版該做什麼，再把它做出來。</p>
       <p>可以先在 GitHub 留三句：想給誰用、現在卡在哪、最想讓對方試哪一步。不用先寫規格書。留言是公開的，先不要放學生資料或未公開內容。</p>

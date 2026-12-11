@@ -31,7 +31,8 @@
 .section-num { padding: .3rem .43rem; border: 1px solid #bd9477; border-radius: 2px; color: #7d392b; }
 .poster-board { background: repeating-linear-gradient(0deg, #ffffff08 0 1px, transparent 1px 26px), repeating-linear-gradient(96deg, #ffffff04 0 1px, transparent 1px 10px), #253e36; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: start; gap: 1rem; padding: 1.2rem; border: 4px double #a58257; border-radius: .35rem; box-shadow: 0 14px 35px #48351b22, inset 0 0 45px #102320; }
 .poster { --plate: #173e3d; --accent: #f0cd95; --paper-local: #f7ebd2; --marker: #6d382b; grid-column: span 2; position: relative; min-width: 0; display: flex; flex-direction: column; background: radial-gradient(ellipse at top right, #fffaf0a8, transparent 72%), var(--paper-local); color: #2c2821; padding: 1.3rem 1rem .6rem; border: 1px solid #d5b48b; border-radius: 2px; box-shadow: 2px 6px 12px #091610a8; }
-.poster-ocean, .poster-dre { grid-column: span 3; }
+.poster-ocean, .poster-magic, .poster-lumi, .poster-cocoa, .poster-dre, .poster-lazy { grid-column: span 3; }
+.poster-magic { --plate: #4a3d1d; --accent: #ffe08a; --paper-local: #f3e8cc; }
 .poster-dre { --plate: #203149; --accent: #c7d9fd; --paper-local: #edeadf; }
 .poster-cocoa { --plate: #642e25; --accent: #ffd88e; --paper-local: #f4e2c3; }
 .poster-lumi { --plate: #442d47; --accent: #edc8df; --paper-local: #f1e5e7; }
@@ -40,7 +41,7 @@
 .poster-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .25rem .5rem; color: var(--marker); font-size: .76rem; font-weight: 650; }
 .poster-meta span:first-child, .poster-en { font-family: var(--mono); letter-spacing: .12em; }
 .poster-art { margin-top: .7rem; height: 113px; overflow: hidden; border-radius: 2px; display: grid; place-items: center; background: radial-gradient(ellipse at 53% 48%, #ffffff1c, transparent 60%), var(--plate); color: var(--accent); }
-.poster-ocean .poster-art, .poster-dre .poster-art { height: 127px; }
+.poster-ocean .poster-art, .poster-magic .poster-art { height: 127px; }
 .poster-art svg { width: min(95%, 265px); height: 100%; transform: scale(.94); transition: transform .4s; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent), transparent 62%)); }
 .poster:has(details[open]) .poster-art svg, .poster:hover .poster-art svg { transform: scale(1.025); }
 .poster-en { font-weight: 600; font-size: .68rem; color: var(--marker); margin-top: .85rem; }
@@ -70,7 +71,6 @@
 .archive-link { color: #7d2c20; font-weight: 700; text-decoration: underline; text-underline-offset: .3em; }
 @media (max-width: 780px) {
   .poster { grid-column: span 3; }
-  .poster-lazy { grid-column: 1 / -1; }
   .market-section-head { align-items: start; flex-direction: column; gap: .75rem; }
 }
 @media (max-width: 600px) {

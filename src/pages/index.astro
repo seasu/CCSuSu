@@ -15,23 +15,31 @@ const projects = [
     hook: '走一條路，喚醒一座城。',
     note: '把台北的老街、古蹟和步道做成冒險地圖：把實際走過的路，變成遊戲裡的進度。',
     link: 'https://seasu.github.io/ocean-flow/', action: '體驗網頁原型', repo: 'https://github.com/seasu/ocean-flow' },
-  { id: 'dre', en: 'CIVIC TECH', category: '公民科技', name: 'Democratic Risk Engine',
-    hook: '讓人看得懂制度怎麼運作。',
-    note: '觀測台提供可追溯的公開證據；Civic Journey 沿用《洋流》的遊戲底座，讓玩家自己找線索、理解制度如何互相影響。',
-    link: 'https://seasu.github.io/democratic-risk-engine/', action: '探索觀測台與遊戲', repo: 'https://github.com/seasu/democratic-risk-engine' },
+  { id: 'magic', en: 'AI STICKER APP', category: 'AI 貼圖 App', name: 'Magic Sticker',
+    hook: '一張照片，變成一整組 LINE 貼圖。',
+    note: '選照片、挑情緒，AI 就生成專屬貼圖，滑卡確認後存進相簿。我用一支手機和 Claude Code，在 30 天內把它做到 iOS、Android 雙平台上架。',
+    link: 'https://magic-sticker-8eaf4.web.app/', action: '看介紹與下載', repo: 'https://github.com/seasu/Magic-Sticker' },
+  { id: 'lumi', en: 'DIGITAL WARDROBE', category: '數位衣櫥', name: 'LUMI',
+    hook: '衣服都拍過了，還要再建一次檔嗎？',
+    note: '從「相簿即資料庫」出發，探索如何減少維護數位衣櫥的負擔，讓照片能幫人選穿搭、做消費決定。',
+    link: 'https://seasu.github.io/LUMI/', action: '看介紹與下載', repo: 'https://github.com/seasu/LUMI' },
   { id: 'cocoa', en: 'COCOA MATH', category: '合作案例・數學教育', name: '可可數學探險學院',
     hook: '把課後練習變成孩子能自己闖的關卡。',
     note: '姚老師主導教學與教材設計，我協助她用 AI 做成互動網頁。孩子可以進校園 RPG 探索，也可以直接按年級找關卡。',
     link: 'https://yaomi-teacher.github.io/math-classes/', action: '體驗公開教材', repo: 'https://github.com/yaomi-teacher/math-classes' },
-  { id: 'lumi', en: 'DIGITAL WARDROBE', category: '數位衣櫥', name: 'LUMI',
-    hook: '衣服都拍過了，還要再建一次檔嗎？',
-    note: '從「相簿即資料庫」出發，探索如何減少維護數位衣櫥的負擔，讓照片能幫人選穿搭、做消費決定。',
-    link: 'https://github.com/seasu/LUMI', action: '查看專案與設計' },
+  { id: 'dre', en: 'CIVIC TECH', category: '公民科技', name: 'Democratic Risk Engine',
+    hook: '讓人看得懂制度怎麼運作。',
+    note: '觀測台提供可追溯的公開證據；Civic Journey 沿用《洋流》的遊戲底座，讓玩家自己找線索、理解制度如何互相影響。',
+    link: 'https://seasu.github.io/democratic-risk-engine/', action: '探索觀測台與遊戲', repo: 'https://github.com/seasu/democratic-risk-engine' },
   { id: 'lazy', en: 'OPEN WORKFLOW', category: 'AI 協作方法', name: 'LazyOS',
     hook: '想清楚再動手，把重工留在昨天。',
     note: '我把和 AI 做產品的方法寫成公開規約：先說清楚意圖與驗收，再讓工具分工。也讓三套 AI 嘗試推翻這套做法，因為三方同意，不代表真的省了時間。',
     link: 'https://github.com/seasu/lazyos', action: '看 LazyOS 的做法' },
 ];
+
+// 3D 夜市的攤位位置是照這個順序固定的（見 src/lib/market/world.ts 的 STOP），所以這裡維持原本的五攤。
+const marketOrder = ['ocean', 'dre', 'cocoa', 'lumi', 'lazy'];
+const marketProjects = marketOrder.map(id => projects.find(project => project.id === id)!);
 ---
 <BaseLayout title="作品市集" description="我是 Seasu。這裡是我的作品市集：實境遊戲、公民科技、互動教材，以及用 AI 做產品的實戰紀錄。">
   <section id="night-market" class="market-hero" aria-labelledby="market-title">
@@ -45,10 +53,11 @@ const projects = [
         <p class="market-kicker"><span class="hero-dot"></span> SEASU WANG <span class="kicker-divider">/</span> PERSONAL LAB</p>
         <h1 id="market-title">作品<span>市集</span><span class="hero-seal" aria-hidden="true">實驗<br />開張</span></h1>
         <p class="market-lead">把生活裡的問題，<br />做成可以試用的產品。</p>
-        <p class="market-intro">我是 Seasu。我用 AI 做產品，也陪有想法的人把點子做成網頁。這裡有你能親手試的作品，也有我做完之後的筆記。</p>
+        <p class="market-intro">我是 Seasu，做了十多年軟體的資深產品與專案經理，帶團隊上線過加密貨幣交易所，現在專注風控與數據產品。工作之外，我用 AI 做產品，也陪有想法的人把點子做成網頁。</p>
         <div class="hero-actions">
-          <NightMarket {projects} />
+          <NightMarket projects={marketProjects} />
           <a href="#projects" class="market-secondary">直接看作品 <span aria-hidden="true">↓</span></a>
+          <a href={siteUrl('/about')} class="market-secondary">認識我 <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <details class="market-cat">
